@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fraud Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>AI Financial Fraud Detection</h1>
+            <p>Intelligent Transaction Monitoring System</p>
+        </header>
+
+        <section class="hero">
+            <h2>Welcome to AI Fraud Detection</h2>
+            <p>Protect financial transactions using Machine Learning.</p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Machine Learning</h3>
+                <p>Random Forest Algorithm</p>
+            </div>
+
+            <div class="card">
+                <h3>Model Accuracy</h3>
+                <p>99.95%</p>
+            </div>
+
+            <div class="card">
+                <h3>Detection System</h3>
+                <p>Fraud / Genuine</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>AI Financial Fraud Detection System | 2026</p>
+        </footer>
+
+    </div>
+
+
+<section class="prediction-section">
+
+    <h2>Transaction Fraud Detection</h2>
+    <p>Enter transaction details to analyze the transaction.</p>
+
+    <form action="/predict" method="POST">
+
+        <div class="input-group">
+            <label>Transaction Time</label>
+            <input type="number" step="any" name="Time" required>
+        </div>
+
+        <div class="input-group">
+            <label>Transaction Amount</label>
+            <input type="number" step="any" name="Amount" required>
+        </div>
+
+        <h3>Transaction Features</h3>
+
+        {% for i in range(1, 29) %}
+        <div class="input-group">
+            <label>V{{ i }}</label>
+            <input type="number" step="any" name="V{{ i }}" required>
+        </div>
+        {% endfor %}
+
+        <button type="submit">Analyze Transaction</button>
+
+    </form>
+    {% if prediction %}
+<div class="result-box {% if 'FRAUD' in prediction %}fraud{% endif %}">
+    <h2>Prediction Result</h2>
+    <h3>{{ prediction }}</h3>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="result-box">
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+</section>
+
+
+</body>
+</html>
