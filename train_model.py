@@ -97,3 +97,70 @@ joblib.dump(scaler, "outputs/scaler.pkl")
 print("\nRandom Forest Model Saved Successfully!")
 print("Model: outputs/fraud_model.pkl")
 print("Scaler: outputs/scaler.pkl")
+
+
+
+# ========== SAVE MODEL PERFORMANCE GRAPHS ==========
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+os.makedirs("outputs", exist_ok=True)
+
+# Calculate Accuracy
+lr_accuracy = accuracy_score(y_test, lr_predictions)
+rf_accuracy = accuracy_score(y_test, rf_predictions)
+
+# Graph 1: Model Comparison
+plt.figure(figsize=(8, 5))
+
+models = ["Logistic Regression", "Random Forest"]
+accuracies = [lr_accuracy * 100, rf_accuracy * 100]
+
+bars = plt.bar(models, accuracies)
+
+plt.title("Machine Learning Model Accuracy Comparison")
+plt.ylabel("Accuracy (%)")
+plt.ylim(99, 100)
+
+for bar, value in zip(bars, accuracies):
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height(),
+        f"{value:.4f}%",
+        ha="center",
+        va="bottom"
+    )
+
+plt.tight_layout()
+plt.savefig("outputs/model_comparison.png", dpi=300)
+plt.close()
+
+# Graph 2: Random Forest Confusion Matrix
+cm = confusion_matrix(y_test, rf_predictions)
+
+plt.figure(figsize=(7, 5))
+plt.imshow(cm, interpolation="nearest")
+plt.title("Random Forest Confusion Matrix")
+plt.colorbar()
+
+plt.xticks([0, 1], ["Genuine", "Fraud"])
+plt.yticks([0, 1], ["Genuine", "Fraud"])
+
+plt.xlabel("Predicted Label")
+plt.ylabel("Actual Label")
+
+for i in range(2):
+    for j in range(2):
+        plt.text(
+            j, i, str(cm[i, j]),
+            ha="center",
+            va="center",
+            fontsize=14
+        )
+
+plt.tight_layout()
+plt.savefig("outputs/confusion_matrix.png", dpi=300)
+plt.close()
+
+print("\nPerformance graphs saved successfully!")

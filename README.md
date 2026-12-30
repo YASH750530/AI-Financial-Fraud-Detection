@@ -1,5 +1,12 @@
-
+﻿
 # AI-Based Financial Fraud Detection System
+
+## ðŸš€ Live Demo
+
+**Live Application:**  
+[AI Financial Fraud Detection System](https://ai-financial-fraud-detection-r3uw.onrender.com/)
+
+Try the deployed application to test financial transactions and view fraud detection predictions.
 
 ## 1. Project Overview
 The AI-Based Financial Fraud Detection System is a machine learning project designed to identify fraudulent and genuine financial transactions.
@@ -55,33 +62,48 @@ Random Forest achieved better overall accuracy in the evaluated test set.
 - Model performance visualization
 - Confusion matrix visualization
 
-## 7. Project Structure
+## 7. Project Visualizations
 
-```text
+### Fraud Distribution
+![Fraud Distribution](outputs/fraud_distribution.png)
+
+### Model Comparison
+![Model Comparison](outputs/model_comparison.png)
+
+### Confusion Matrix
+![Confusion Matrix](outputs/confusion_matrix.png)
+
+### Transaction Amount Analysis
+![Amount Analysis](outputs/amount_analysis.png)
+
+### Feature Correlation
+![Feature Correlation](outputs/feature_correlation.png)
+
+## 7. Project Structure
 AI-Fraud-Detection/
-│
-├── data/
-│   └── creditcard.csv
-│
-├── outputs/
-│   ├── fraud_model.pkl
-│   ├── scaler.pkl
-│   ├── model_comparison.png
-│   └── confusion_matrix.png
-│
-├── templates/
-│   └── index.html
-│
-├── static/
-│   └── style.css
-│
-├── analyze_data.py
-├── check_dataset.py
-├── preprocess_data.py
-├── train_model.py
-├── app.py
-└── requirements.txt
-```
+|
+|-- data/
+|   |-- creditcard.csv
+|
+|-- outputs/
+|   |-- fraud_model.pkl
+|   |-- scaler.pkl
+|   |-- model_comparison.png
+|   |-- confusion_matrix.png
+|
+|-- templates/
+|   |-- index.html
+|
+|-- static/
+|   |-- style.css
+|
+|-- analyze_data.py
+|-- check_dataset.py
+|-- preprocess_data.py
+|-- train_model.py
+|-- app.py
+|-- requirements.txt
+|-- README.md
 
 ## 8. How to Run the Project
 
@@ -112,3 +134,4 @@ http://127.0.0.1:5000
 
 ## 10. Conclusion
 This project demonstrates how machine learning can help identify suspicious financial transactions. It combines machine learning algorithms with a Flask web application to provide an interactive fraud detection system.
+
